@@ -17,8 +17,9 @@ jobs:
       - name: Theos, toolchain, SDK
         run: |
           git clone --recursive --depth=1 https://github.com/theos/theos.git $THEOS
-          mkdir -p $THEOS/toolchain/linux/iphone
-          curl -fL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJ -C $THEOS/toolchain/linux/iphone --strip-components=1
+          mkdir -p $THEOS/toolchain
+          curl -fL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJ -C $THEOS/toolchain
+          test -x $THEOS/toolchain/linux/iphone/bin/clang || { find $THEOS/toolchain -name clang; exit 1; }
           $THEOS/bin/install-sdk iPhoneOS16.5
       - name: Derle
         run: |
